@@ -1,157 +1,204 @@
-# AI Text to Speech App
+# Free Text-to-Speech Application
 
-A modern Next.js application that integrates with ElevenLabs API to convert text into natural-sounding speech. Built with TypeScript, Tailwind CSS, and a beautiful, responsive UI.
+A Next.js application powered by the browser's built-in Web Speech API. Convert text to speech completely free with no API keys, no setup, and no costs!
 
-## Features
+## 🎯 Features
 
-- 🎯 **High Quality Speech**: Uses ElevenLabs state-of-the-art voice synthesis
-- ⚡ **Fast Processing**: Optimized API integration for quick generation
-- 🔧 **Easy to Use**: Simple, intuitive interface
-- 📱 **Responsive Design**: Works perfectly on desktop and mobile
-- 🌙 **Dark Mode Support**: Beautiful dark/light theme
-- ♿ **Accessibility**: Perfect for accessibility needs
+### Web Speech API (Completely Free)
+- **No API Keys Required** - Built into your browser
+- **No Setup Required** - Works immediately
+- **No Costs** - Completely free forever
+- **Offline Support** - Works without internet
+- **Multiple Languages** - Supports various regional accents
 
-## Prerequisites
+### Genuine Regional Accents
+- 🇺🇸 **American English** - Multiple voice personalities
+- 🇬🇧 **British English** - Received Pronunciation (RP) accents
+- 🇦🇺 **Australian English** - General Australian accents
+- 🇨🇦 **Canadian English** - Canadian pronunciation
+- 🇮🇪 **Irish English** - Irish regional accents
+- 🏴󠁧󠁢󠁳󠁣󠁴󠁿 **Scottish English** - Scottish regional accents
+- 🇮🇳 **Indian English** - Indian English pronunciation
 
-- Node.js 18+ 
-- ElevenLabs API key (get one at [elevenlabs.io](https://elevenlabs.io))
+### Advanced Features
+- Real-time provider switching
+- Voice preview and selection
+- Gender and accent filtering
+- High-quality audio output (MP3)
+- Responsive design with dark mode
+- Error handling and loading states
 
-## Setup Instructions
+## 🚀 Quick Start
 
-### 1. Install Dependencies
-
+### 1. Clone and Install
 ```bash
+git clone <your-repo>
+cd my-next-app
 npm install
 ```
 
-### 2. Configure Environment Variables
+### 2. No Setup Required!
+The Web Speech API is built into your browser - no environment variables or API keys needed!
 
-Edit `.env.local` and replace `your_elevenlabs_api_key_here` with your actual API key:
-```env
-ELEVENLABS_API_KEY=your_actual_api_key_here
-ELEVENLABS_DEFAULT_VOICE_ID=21m00Tcm4TlvDq8ikWAM
-```
-
-### 3. Get Your ElevenLabs API Key
-
-1. Go to [ElevenLabs](https://elevenlabs.io) and create an account
-2. Navigate to your profile settings
-3. Copy your API key
-4. Paste it into the `.env.local` file
-
-### 4. Run the Development Server
-
+### 3. Run the Application
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
+Visit `http://localhost:3000` to start using the application.
 
-## Usage
+## 🔧 Browser Compatibility
 
-1. **Enter Text**: Type or paste your text into the textarea
-2. **Generate Speech**: Click "Convert to Speech" to generate audio
-3. **Play Audio**: The generated speech will play automatically
-4. **Stop Audio**: Use the stop button to halt playback
+### Supported Browsers
+- ✅ **Chrome** - Full support
+- ✅ **Firefox** - Full support  
+- ✅ **Safari** - Full support
+- ✅ **Edge** - Full support
+- ❌ **Internet Explorer** - Not supported
 
-## API Endpoints
+## 🎵 Available Voices
 
-### POST `/api/text-to-speech`
+### Web Speech API Voices
+- **American English** - Standard US accent
+- **British English** - UK accent
+- **Australian English** - AU accent
+- **Canadian English** - CA accent
+- **Indian English** - IN accent
 
-Converts text to speech using ElevenLabs API.
+## 🛠️ Technical Details
 
-**Request Body:**
-```json
-{
-  "text": "Your text here",
-  "voiceId": "optional-voice-id"
-}
-```
+### Architecture
+- **Frontend**: Next.js 15 with React 19
+- **Styling**: Tailwind CSS with dark mode support
+- **API**: Next.js API routes with TypeScript
+- **Audio**: Web Audio API with MP3 support
 
-**Response:**
-```json
-{
-  "audio": "base64-encoded-audio-data",
-  "mimeType": "audio/mpeg"
-}
-```
-
-## Project Structure
-
+### File Structure
 ```
 src/
 ├── app/
-│   ├── api/
-│   │   └── text-to-speech/
-│   │       └── route.ts          # API route for TTS
-│   ├── globals.css               # Global styles
-│   ├── layout.tsx               # Root layout
-│   └── page.tsx                 # Main page
-├── components/
-│   └── TextToSpeech.tsx         # Main TTS component
-└── ...
+│   ├── api/text-to-speech/
+│   │   └── route.ts          # Multi-provider TTS API
+│   ├── page.tsx              # Main application page
+│   └── layout.tsx            # App layout
+└── components/
+    └── TextToSpeech.tsx      # Main TTS component
 ```
 
-## Customization
+### API Endpoints
+- `POST /api/text-to-speech` - Generate speech from text
 
-### Voice Settings
-
-You can customize voice settings in the API route (`src/app/api/text-to-speech/route.ts`):
-
-```typescript
-voice_settings: {
-  stability: 0.5,        // 0.0 to 1.0
-  similarity_boost: 0.5, // 0.0 to 1.0
+### Request Format
+```json
+{
+  "text": "Hello, world!",
+  "voiceId": "en-US-AriaNeural"
 }
 ```
 
-### Available Voices
+### Response Format
+```json
+{
+  "audio": "base64_encoded_audio",
+  "mimeType": "audio/mpeg",
+  "provider": "azure",
+  "voiceId": "en-US-AriaNeural",
+  "processedText": "Hello, world!"
+}
+```
 
-ElevenLabs provides various voices. You can:
-1. Use the default voice (Rachel)
-2. Specify a custom voice ID in the request
-3. Get available voices from ElevenLabs dashboard
+## 🎨 Customization
 
-## Troubleshooting
+### Adding New Voices
+1. Update voice constants in `route.ts`
+2. Add voice options to Azure voice arrays
+3. Update UI voice selection logic
+
+### Styling
+- Modify Tailwind classes in `TextToSpeech.tsx`
+- Update color schemes in `globals.css`
+- Customize dark mode in `layout.tsx`
+
+## 🐛 Troubleshooting
 
 ### Common Issues
 
-1. **"ElevenLabs API key not configured"**
-   - Make sure your `.env.local` file exists and contains the correct API key
-   - Restart your development server after adding the environment variable
+**"API key not configured" error**
+- Check your `.env.local` file exists
+- Verify API keys are correct
+- Restart the development server
 
-2. **"Failed to generate speech"**
-   - Check your internet connection
-   - Verify your ElevenLabs API key is valid
-   - Ensure you have sufficient credits in your ElevenLabs account
+**"Voice not found" error**
+- Ensure voice ID matches provider's voice list
+- Check provider-specific voice naming conventions
 
-3. **Audio not playing**
-   - Check browser console for errors
-   - Ensure your browser supports audio playback
-   - Try refreshing the page
+**Audio playback issues**
+- Check browser audio permissions
+- Verify audio format compatibility
+- Test with different browsers
 
-## Deployment
+### Debug Mode
+Enable debug logging by adding to `.env.local`:
+```env
+NODE_ENV=development
+```
 
-### Vercel (Recommended)
+## 📈 Performance Tips
 
-1. Push your code to GitHub
-2. Connect your repository to Vercel
-3. Add your environment variables in Vercel dashboard
-4. Deploy!
+1. **Caching**: Implement audio caching for repeated requests
+2. **Streaming**: Use streaming for long text inputs
+3. **Compression**: Enable audio compression for faster loading
+4. **CDN**: Use CDN for static assets
 
-### Other Platforms
+## 🔒 Security Considerations
 
-Make sure to set the environment variables:
-- `ELEVENLABS_API_KEY`
-- `ELEVENLABS_DEFAULT_VOICE_ID` (optional)
+- Store API keys securely in environment variables
+- Implement rate limiting for API endpoints
+- Validate input text to prevent abuse
+- Use HTTPS in production
+- Rotate API keys regularly
 
-## Support
+## 📝 License
 
-If you encounter any issues:
-1. Check the troubleshooting section
-2. Review ElevenLabs documentation
-3. Open an issue in this repository
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## 📞 Support
+
+For issues and questions:
+- Create an issue on GitHub
+- Check the troubleshooting section
+- Review provider documentation
 
 ---
 
-Built with ❤️ using Next.js, TypeScript, and ElevenLabs API
+**Happy Text-to-Speech Generation! 🎤✨**
+
+## OpenAI TTS Integration
+
+This app supports OpenAI's text-to-speech (TTS) via the `/api/text-to-speech` endpoint and the UI provider selector.
+
+### Setup
+1. Get your OpenAI API key from https://platform.openai.com/api-keys
+2. Add it to your environment:
+
+```
+OPENAI_API_KEY=sk-...
+```
+
+- You can add this to your `.env.local` file in the project root.
+- Restart your dev server after adding the key.
+
+### Usage
+- Select "OpenAI" as the provider in the UI.
+- Choose a voice and enter your text.
+- Click "Convert to Speech". The audio will be generated using OpenAI's TTS API.
+
+---
