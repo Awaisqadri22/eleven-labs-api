@@ -2,81 +2,60 @@
 
 import { useState } from 'react';
 
-const Home = () => {
-  const [text, setText] = useState<string>('');
-  const [audioUrl, setAudioUrl] = useState<string | null>(null);
+export default function Home() {
+  const [text, setText] = useState('');
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    setText(e.target.value);
-  };
+  const speak = async () => {
+    if (!text) {
+      setError('Please enter some text');
+      return;
+    }
 
-  const handleSpeak = async () => {
-    if (!text) return;
-  
+    setIsSpeaking(true);
+    setError(null);
+
     try {
-    
-      // Call the API that will directly use the text you input and speak it in English
       const response = await fetch('/api/text-to-speech', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ text }), // Always use English (en)
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text }),
       });
+    
       if (!response.ok) {
-        const status = response.status;
-        const statusText = response.statusText;
-        let message = `Request failed (${status} ${statusText})`;
-        try {
-          const err = await response.json();
-          if (err?.error) message = `${message}: ${err.error}`;
-        } catch {
-          try {
-            const text = await response.text();
-            if (text) message = `${message}: ${text}`;
-          } catch {
-            // ignore
-          }
-        }
-        throw new Error(message);
+        // Try to parse error as JSON
+        const errorData = await response.json();
+        console.error('API error:', errorData);
+        console.error('API error:', response);
+        return;
       }
-
-      const data = await response.json();
-  
-      if (data?.audioUrl) {
-        setAudioUrl(data.audioUrl);
-      } else {
-        console.error('Speech synthesis failed');
-      }
+    
+      // Success - treat as audio
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      const audio = new Audio(audioUrl);
+      audio.play();
     } catch (error) {
-      console.error('Error during speech synthesis:', error);
-      const message = error instanceof Error ? error.message : 'Unknown error';
-      alert(message);
+      console.error('Fetch error:', error);
     }
   };
-  
 
   return (
-    <div>
-      <h1>Speak Text in English</h1>
+    <div style={{ padding: '20px', maxWidth: '600px', margin: '0 auto' }}>
+      <h1>Azure Text-to-Speech</h1>
       <textarea
         value={text}
-        onChange={handleTextChange}
-        placeholder="Enter text to speak in English"
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Enter text to convert to speech"
         rows={5}
-        cols={50}
+        style={{ width: '100%', marginBottom: '200x' }}
       />
       <br />
-      <button onClick={handleSpeak}>Speak Text</button>
-
-      {audioUrl && (
-        <div>
-          <h2>Audio Output</h2>
-          <audio controls src={audioUrl}></audio>
-        </div>
-      )}
+      <button onClick={speak} disabled={isSpeaking || !text}>
+        {isSpeaking ? 'Speaking...' : 'Speak'}
+      </button>
+      {error && <p style={{ color: 'red', marginTop: '10px' }}>{error}</p>}
     </div>
   );
-};
-
-export default Home;
+}
